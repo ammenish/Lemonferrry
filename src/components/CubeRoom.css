@@ -1,0 +1,353 @@
+/* ═══════════════════════════════════
+   CUBE ROOM — INSIDE VIEW
+   ═══════════════════════════════════ */
+
+.room-scene {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-primary);
+    z-index: 50;
+    overflow: hidden;
+    transition: background 0.5s ease;
+}
+
+/* --- Wall Label (top-center) --- */
+.wall-label {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    font-family: var(--font-pixel);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-muted);
+    padding: 0.4rem 1rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(4px);
+}
+
+.label-chapter {
+    color: var(--text-secondary);
+}
+
+.label-divider {
+    color: var(--divider-color);
+}
+
+.label-title {
+    color: var(--text-accent);
+    text-transform: uppercase;
+}
+
+/* --- Exit Button --- */
+.exit-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 60;
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--text-muted);
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    padding: 0.35rem 0.7rem;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: all 0.15s ease;
+}
+
+.exit-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+    background: var(--panel-bg-hover);
+}
+
+/* --- Theme Toggle in Room --- */
+.theme-toggle-room {
+    position: absolute;
+    top: 1rem;
+    right: 5rem;
+    z-index: 60;
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    padding: 0.35rem 0.5rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.theme-toggle-room:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+    background: var(--panel-bg-hover);
+}
+
+/* --- Key Hint --- */
+.key-hint {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 60;
+    font-family: var(--font-pixel);
+    font-size: 0.35rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.6rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.key-hint:hover {
+    opacity: 1;
+}
+
+.key-arrow {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-right: 0.3rem;
+}
+
+/* --- Minimap Navigation --- */
+.minimap {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 60;
+    display: flex;
+    gap: 0.3rem;
+}
+
+.minimap-btn {
+    font-family: var(--font-pixel);
+    font-size: 0.35rem;
+    color: var(--text-dim);
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    padding: 0.3rem 0.45rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    letter-spacing: 0.05em;
+}
+
+.minimap-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+}
+
+.minimap-btn.active {
+    color: var(--text-primary);
+    background: var(--minimap-active-bg);
+    border-color: var(--text-muted);
+}
+
+/* --- 3D Room Perspective --- */
+.room-perspective {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 800px;
+    perspective-origin: center center;
+}
+
+.room-cube {
+    width: var(--room-size);
+    height: var(--room-size);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Room Faces (base) --- */
+.room-face {
+    position: absolute;
+    width: var(--room-size);
+    height: var(--room-size);
+    backface-visibility: hidden;
+    overflow: hidden;
+    background: var(--room-face-bg);
+    border: 1px solid var(--room-face-border);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Dithered wall pattern */
+.room-face::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: var(--dither-opacity);
+    background-image:
+        linear-gradient(45deg, var(--dither-color) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--dither-color) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--dither-color) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--dither-color) 75%);
+    background-size: 4px 4px;
+    background-position: 0 0, 0 2px, 2px -2px, -2px 0px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.wall-content-scroll {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 2rem 1.5rem;
+}
+
+/* ═══════════════════════════════════════
+   ACTIVE FACE — THE WALL YOU'RE VIEWING
+   This is the face that GLOWS
+   ═══════════════════════════════════════ */
+.active-face {
+    border-color: var(--active-face-border) !important;
+    box-shadow:
+        inset 0 0 60px var(--active-face-inner-glow),
+        inset 0 0 120px var(--active-face-inner-glow-2),
+        0 0 25px var(--active-face-outer-glow);
+    z-index: 5;
+}
+
+/* Animated glow pulse on active face */
+.active-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--active-face-border-glow);
+    pointer-events: none;
+    z-index: 20;
+    animation: active-glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes active-glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: inset 0 0 30px var(--active-face-pulse-1);
+        border-color: var(--active-face-border-glow);
+    }
+
+    50% {
+        box-shadow: inset 0 0 50px var(--active-face-pulse-2);
+        border-color: var(--active-face-border-glow-bright);
+    }
+}
+
+/* ═══════════════════════════════════════
+   NON-ACTIVE FACES — Clickable walls
+   These are DIMMED with overlay labels
+   ═══════════════════════════════════════ */
+.clickable-face {
+    cursor: pointer;
+}
+
+/* Dark overlay on non-active faces */
+.face-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--face-overlay-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+    transition: background 0.3s ease;
+}
+
+.face-overlay-label {
+    font-family: var(--font-pixel);
+    font-size: clamp(0.4rem, 1.5vw, 0.7rem);
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--panel-border);
+    background: var(--face-label-bg);
+    transition: all 0.3s ease;
+    text-shadow: var(--face-label-glow);
+}
+
+/* Hover effect on non-active faces ONLY */
+.face-hovered .face-overlay {
+    background: var(--face-overlay-hovered);
+}
+
+.face-hovered .face-overlay-label {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+    background: var(--face-label-bg-hover);
+    text-shadow: var(--face-label-glow-hover);
+    transform: scale(1.05);
+}
+
+/* Subtle border glow on hovered non-active face */
+.face-hovered {
+    border-color: var(--face-hover-border) !important;
+    box-shadow: inset 0 0 40px var(--face-hover-glow);
+}
+
+/* ═══════════════════════════════════
+   Face transforms — INSIDE looking out
+   ═══════════════════════════════════ */
+.room-back {
+    transform: translateZ(calc(var(--room-size) / -2));
+}
+
+.room-left {
+    transform: rotateY(90deg) translateZ(calc(var(--room-size) / -2));
+}
+
+.room-right {
+    transform: rotateY(-90deg) translateZ(calc(var(--room-size) / -2));
+}
+
+.room-ceiling {
+    transform: rotateX(-90deg) translateZ(calc(var(--room-size) / -2));
+}
+
+.room-floor {
+    transform: rotateX(90deg) translateZ(calc(var(--room-size) / -2));
+}
+
+/* --- Responsive --- */
+@media (max-width: 700px) {
+    .wall-label {
+        font-size: 0.4rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .exit-btn {
+        font-size: 0.4rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .minimap-btn {
+        font-size: 0.3rem;
+        padding: 0.2rem 0.35rem;
+    }
+
+    .wall-content-scroll {
+        padding: 1.5rem 1rem;
+    }
+
+    .key-hint {
+        display: none;
+    }
+
+    .theme-toggle-room {
+        right: 4rem;
+        font-size: 0.5rem;
+    }
+}

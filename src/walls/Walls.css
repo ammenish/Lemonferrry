@@ -1,0 +1,523 @@
+/* ═══════════════════════════════════════════
+   WALL CONTENT STYLES — THEME-AWARE
+   ═══════════════════════════════════════════ */
+
+/* --- Shared Wall Content --- */
+.wall-content {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* --- Wall Header --- */
+.wall-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.wall-chapter {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    letter-spacing: 0.3em;
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.wall-title {
+    font-family: var(--font-pixel);
+    font-size: clamp(0.6rem, 2vw, 0.9rem);
+    color: var(--text-primary);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+}
+
+.wall-subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+}
+
+.wall-line {
+    width: 60px;
+    height: 2px;
+    background: var(--panel-border);
+    margin: 0.75rem auto 0;
+}
+
+/* ═══════════════════════════════════
+   COVER WALL (BACK)
+   ═══════════════════════════════════ */
+.wall-cover {
+    justify-content: center;
+    text-align: center;
+}
+
+.cover-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cover-pre {
+    font-family: var(--font-pixel);
+    font-size: 0.45rem;
+    color: var(--text-dim);
+    letter-spacing: 0.3em;
+}
+
+.cover-name {
+    font-family: var(--font-pixel);
+    font-size: clamp(1rem, 4vw, 2rem);
+    color: var(--text-primary);
+    line-height: 1.8;
+    letter-spacing: 0.2em;
+}
+
+.cover-line {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--text-dim), transparent);
+    margin: 0.5rem 0;
+}
+
+.cover-tagline {
+    font-family: var(--font-pixel);
+    font-size: 0.45rem;
+    color: var(--text-accent);
+    letter-spacing: 0.1em;
+}
+
+.cover-jp {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+}
+
+.cover-stats {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+}
+
+.stat-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.stat-value {
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-family: var(--font-pixel);
+    font-size: 0.35rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+}
+
+.stat-divider {
+    color: var(--panel-border);
+    font-size: 1.2rem;
+}
+
+.cover-scroll-hint {
+    font-family: var(--font-pixel);
+    font-size: 0.35rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-top: 2rem;
+}
+
+/* Corner marks */
+.corner-mark {
+    position: absolute;
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    color: var(--panel-border);
+    line-height: 1;
+}
+
+.corner-mark.tl {
+    top: 0.5rem;
+    left: 0.5rem;
+}
+
+.corner-mark.tr {
+    top: 0.5rem;
+    right: 0.5rem;
+}
+
+.corner-mark.bl {
+    bottom: 0.5rem;
+    left: 0.5rem;
+}
+
+.corner-mark.br {
+    bottom: 0.5rem;
+    right: 0.5rem;
+}
+
+/* ═══════════════════════════════════
+   SKILLS WALL (LEFT)
+   ═══════════════════════════════════ */
+.skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.skill-block {
+    padding: 1.25rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    transition: border-color 0.2s ease;
+}
+
+.skill-block:hover {
+    border-color: var(--text-dim);
+}
+
+.skill-header-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.skill-icon {
+    font-size: 1.2rem;
+    /* Using CSS filter for grayscale since we want B&W only */
+    filter: grayscale(100%) brightness(0.8);
+}
+
+[data-theme="light"] .skill-icon {
+    filter: grayscale(100%) brightness(1.2);
+}
+
+.skill-name {
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--light-2);
+    letter-spacing: 0.1em;
+}
+
+.skill-desc {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+}
+
+.skill-techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.tech-chip {
+    font-family: var(--font-pixel);
+    font-size: 0.35rem;
+    color: var(--text-secondary);
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════
+   PROJECTS WALL (RIGHT)
+   ═══════════════════════════════════ */
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.project-block {
+    padding: 1.25rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    transition: border-color 0.2s ease;
+}
+
+.project-block:hover {
+    border-color: var(--text-dim);
+}
+
+.project-num {
+    font-family: var(--font-body);
+    font-size: 1.8rem;
+    color: var(--panel-border);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.project-title {
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--light-2);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+}
+
+.project-desc {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.project-tag {
+    font-family: var(--font-pixel);
+    font-size: 0.35rem;
+    color: var(--text-secondary);
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+}
+
+.battle-quote {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    text-align: center;
+    margin-top: 1.5rem;
+    line-height: 1.6;
+    font-style: italic;
+    padding: 1rem;
+    border-top: 1px solid var(--panel-border);
+    border-bottom: 1px solid var(--panel-border);
+}
+
+/* ═══════════════════════════════════
+   SIDE QUESTS WALL (CEILING)
+   ═══════════════════════════════════ */
+.quests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+.quest-block {
+    padding: 1.25rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    text-align: center;
+    transition: border-color 0.2s ease;
+}
+
+.quest-block:hover {
+    border-color: var(--text-dim);
+}
+
+.quest-frame {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--panel-border);
+    letter-spacing: 0.3em;
+    margin-bottom: 0.3rem;
+}
+
+.quest-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    filter: grayscale(100%) brightness(0.8);
+}
+
+[data-theme="light"] .quest-icon {
+    filter: grayscale(100%) brightness(1.2);
+}
+
+.quest-title {
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--light-2);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+}
+
+.quest-desc {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.quest-quote {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    text-align: center;
+    margin-top: 1.5rem;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+/* ═══════════════════════════════════
+   CONTACT WALL (FLOOR)
+   ═══════════════════════════════════ */
+.contact-links-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.contact-item:hover {
+    border-color: var(--text-muted);
+    background: var(--panel-bg-hover);
+}
+
+.contact-icon {
+    font-size: 1rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    width: 1.5rem;
+    text-align: center;
+}
+
+.contact-label {
+    font-family: var(--font-pixel);
+    font-size: 0.35rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.15rem;
+}
+
+.contact-value {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-accent);
+}
+
+/* --- Mini Contact Form (terminal style) --- */
+.contact-form-mini {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem;
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    margin-bottom: 1rem;
+}
+
+.form-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.form-row label {
+    font-family: var(--font-pixel);
+    font-size: 0.4rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    padding-top: 0.4rem;
+    min-width: 3.5rem;
+}
+
+.form-row input,
+.form-row textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--panel-border);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 0.3rem 0;
+    outline: none;
+    resize: none;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+    border-bottom-color: var(--text-muted);
+}
+
+.form-row input::placeholder,
+.form-row textarea::placeholder {
+    color: var(--panel-border);
+}
+
+.submit-pixel-btn {
+    font-family: var(--font-pixel);
+    font-size: 0.4rem;
+    color: var(--bg-primary);
+    background: var(--text-secondary);
+    border: 2px solid var(--text-muted);
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.15s ease;
+    align-self: flex-end;
+}
+
+.submit-pixel-btn:hover {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.contact-footer {
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--panel-border);
+    width: 100%;
+}
+
+.contact-footer p {
+    font-family: var(--font-pixel);
+    font-size: 0.35rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+}
+
+.footer-zen {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--panel-border);
+    font-style: italic;
+}

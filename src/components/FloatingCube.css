@@ -1,0 +1,311 @@
+/* ═══════════════════════════════════
+   FLOATING CUBE SCENE — BLACK METALLIC
+   ═══════════════════════════════════ */
+
+.floating-scene {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    overflow: hidden;
+    transition: background 0.5s ease;
+}
+
+/* --- Pixel Stars --- */
+.pixel-star {
+    position: absolute;
+    background: var(--star-color);
+    animation: twinkle ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.1;
+    }
+
+    100% {
+        opacity: 0.8;
+    }
+}
+
+/* --- Ghost LEMONFERRY Text --- */
+.ghost-text {
+    position: absolute;
+    font-family: var(--font-pixel);
+    font-size: clamp(3rem, 10vw, 8rem);
+    letter-spacing: 0.3em;
+    color: var(--text-primary);
+    opacity: 0.04;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 0;
+}
+
+/* --- 3D Cube Wrapper --- */
+.cube-wrapper {
+    perspective: 800px;
+    cursor: pointer;
+    z-index: 1;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    /* Black metallic shadow — ALWAYS dark regardless of theme */
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35));
+}
+
+.cube-wrapper.hovered {
+    transform: scale(1.08);
+    filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.6)) drop-shadow(0 12px 25px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 30px rgba(80, 80, 80, 0.15));
+}
+
+/* Hover: slightly faster rotation */
+.cube-wrapper.hovered .cube-3d {
+    animation: cube-rotate-hover 8s linear infinite;
+}
+
+.cube-wrapper.entering {
+    animation: zoom-enter 1.2s ease-in forwards;
+}
+
+@keyframes zoom-enter {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 60px rgba(100, 100, 100, 0.2));
+    }
+
+    100% {
+        transform: scale(15);
+        opacity: 0;
+        filter: drop-shadow(0 0 0 transparent);
+    }
+}
+
+.cube-3d {
+    width: var(--cube-size);
+    height: var(--cube-size);
+    position: relative;
+    transform-style: preserve-3d;
+    animation: cube-rotate 12s linear infinite;
+}
+
+.cube-wrapper.entering .cube-3d {
+    animation: none;
+}
+
+@keyframes cube-rotate {
+    0% {
+        transform: rotateX(-15deg) rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateX(-15deg) rotateY(360deg);
+    }
+}
+
+@keyframes cube-rotate-hover {
+    0% {
+        transform: rotateX(-15deg) rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateX(-15deg) rotateY(360deg);
+    }
+}
+
+/* ═══════════════════════════════
+   BLACK METALLIC CUBE FACES
+   Always black metal, theme-independent
+   ═══════════════════════════════ */
+.cube-face {
+    position: absolute;
+    width: var(--cube-size);
+    height: var(--cube-size);
+    border: 1px solid rgba(80, 80, 80, 0.4);
+    backface-visibility: visible;
+    overflow: hidden;
+    /* Base black metallic */
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 30%, #0d0d0d 50%, #1e1e1e 70%, #111 100%);
+}
+
+/* Brushed metal reflection */
+.cube-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.04) 30%,
+            rgba(255, 255, 255, 0.08) 50%,
+            rgba(255, 255, 255, 0.03) 70%,
+            transparent 100%);
+    pointer-events: none;
+}
+
+/* Brushed steel texture lines */
+.cube-face::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image:
+        repeating-linear-gradient(90deg,
+            transparent,
+            transparent 1px,
+            rgba(200, 200, 200, 0.12) 1px,
+            rgba(200, 200, 200, 0.12) 2px);
+    background-size: 3px 100%;
+    pointer-events: none;
+}
+
+/* --- Face-specific gradients for 3D depth (all dark) --- */
+.face-front {
+    transform: translateZ(calc(var(--cube-size) / 2));
+    background: linear-gradient(180deg, #1a1a1a 0%, #111 40%, #1e1e1e 100%);
+}
+
+.face-back {
+    transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2));
+    background: linear-gradient(0deg, #161616 0%, #0e0e0e 50%, #1a1a1a 100%);
+}
+
+.face-left {
+    transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2));
+    background: linear-gradient(90deg, #121212 0%, #1c1c1c 50%, #141414 100%);
+}
+
+.face-right {
+    transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2));
+    background: linear-gradient(270deg, #121212 0%, #1c1c1c 50%, #141414 100%);
+}
+
+.face-top {
+    transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2));
+    background: linear-gradient(180deg, #222 0%, #1a1a1a 50%, #141414 100%);
+}
+
+.face-bottom {
+    transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2));
+    background: linear-gradient(180deg, #0a0a0a 0%, #111 50%, #080808 100%);
+}
+
+/* --- Metallic edge bevel --- */
+.cube-face .face-bevel {
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(100, 100, 100, 0.12);
+    pointer-events: none;
+}
+
+/* --- Hover metallic glow --- */
+.cube-wrapper.hovered .cube-face {
+    border-color: rgba(140, 140, 140, 0.35);
+    box-shadow:
+        inset 0 0 25px rgba(255, 255, 255, 0.04),
+        0 0 10px rgba(100, 100, 100, 0.06);
+}
+
+/* Hover: shimmer reflection */
+.cube-wrapper.hovered .cube-face::after {
+    background: linear-gradient(135deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.06) 30%,
+            rgba(255, 255, 255, 0.12) 50%,
+            rgba(255, 255, 255, 0.05) 70%,
+            transparent 100%);
+    animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* --- Floor shadow beneath cube --- */
+.cube-shadow {
+    position: absolute;
+    bottom: calc(50% - var(--cube-size) / 2 - 50px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(var(--cube-size) * 1.1);
+    height: 25px;
+    /* Always dark shadow regardless of theme */
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    filter: blur(12px);
+    z-index: 0;
+    animation: shadow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes shadow-pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: translateX(-50%) scaleX(1);
+    }
+
+    50% {
+        opacity: 0.3;
+        transform: translateX(-50%) scaleX(0.85);
+    }
+}
+
+.cube-shadow.hidden {
+    opacity: 0;
+}
+
+/* --- Enter Prompt --- */
+.enter-prompt {
+    position: absolute;
+    bottom: 15%;
+    font-family: var(--font-pixel);
+    font-size: clamp(0.5rem, 1.5vw, 0.75rem);
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    z-index: 2;
+    animation: float 3s ease-in-out infinite;
+    transition: opacity 0.3s ease;
+}
+
+.enter-prompt.hidden {
+    opacity: 0;
+}
+
+/* --- Theme Toggle Button --- */
+.theme-toggle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 60;
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--text-muted);
+    background: var(--toggle-bg);
+    border: 1px solid var(--toggle-border);
+    padding: 0.4rem 0.7rem;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.theme-toggle:hover {
+    color: var(--text-primary);
+    border-color: var(--toggle-border-hover);
+    background: var(--toggle-bg-hover);
+}
